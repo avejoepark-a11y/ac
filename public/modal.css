@@ -1,0 +1,72 @@
+/* Redesigned Add/Edit and Delete modals. Loaded last so it overrides older dialog rules. */
+dialog.modal{width:min(640px,calc(100% - 32px));max-width:640px;max-height:calc(100dvh - 40px);padding:0;overflow:auto;border:0;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(20,36,58,.28),0 2px 6px rgba(20,36,58,.08)}
+dialog.modal::backdrop{background:rgba(18,30,48,.55);backdrop-filter:blur(5px)}
+dialog.modal[open]{animation:modal-in .24s cubic-bezier(.2,.9,.3,1.2)}
+dialog.modal[open]::backdrop{animation:backdrop-in .2s ease-out}
+@keyframes modal-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes backdrop-in{from{opacity:0}to{opacity:1}}
+
+/* Header band */
+.modal-header{position:relative;display:flex;align-items:center;gap:16px;padding:26px 64px 24px 28px;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-strong) 100%);color:#fff}
+.modal-header::after{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.modal-icon{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.modal-icon .icon{width:22px;height:22px;color:#fff}
+.modal-kicker{margin:0 0 4px;font-size:9px;font-weight:700;letter-spacing:1.6px;color:rgba(255,255,255,.75)}
+.modal-header h2{font-size:20px;letter-spacing:-.5px;line-height:1.3;color:#fff}
+.modal-header p#form-description{margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.82)}
+#student-dialog[data-mode="edit"] .modal-header{background:linear-gradient(135deg,#3f8f7a 0%,#2c6e5c 100%)}
+dialog.modal .modal-close{position:absolute;top:18px;right:18px;z-index:1;display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:22px;font-weight:400;line-height:1}
+dialog.modal .modal-close:hover{background:rgba(255,255,255,.28);color:#fff}
+
+/* Body */
+dialog.modal .modal-message{margin:20px 28px 0;padding:12px 14px;border:0;border-left:3px solid var(--danger);border-radius:8px;background:#fff3f4;color:#9a3d4b;font-size:12px}
+#student-dialog #student-form{display:block;margin:0;padding:8px 28px 0}
+.modal-section{margin:0;padding:20px 0 4px;border:0;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.modal-section:last-of-type{border-bottom:0}
+.modal-section legend{float:left;width:100%;grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:0;margin:0 0 2px;font:700 10px Manrope,sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent)}
+.modal-section legend::after{content:"";flex:1;height:1px;background:var(--line)}
+.modal-section .full{grid-column:1/-1}
+#student-dialog .form-field label{display:block;margin:0 0 7px;color:#4a5b70;font-size:11px;font-weight:600}
+#student-dialog .form-field label span{color:var(--danger)}
+#student-dialog .form-field label small{float:right;color:#97a3b3;font-size:10px;font-weight:400}
+#student-dialog .input-wrap{position:relative}
+#student-dialog .input-wrap>.icon{position:absolute;top:50%;left:13px;width:16px;height:16px;transform:translateY(-50%);color:#9aaabd;transition:color .15s;pointer-events:none}
+#student-dialog .input-wrap input{min-height:46px;padding:12px 14px 12px 40px;border:1.5px solid #e1e8f0;border-radius:10px;background:var(--surface-soft);font-size:13px}
+#student-dialog .input-wrap input:focus{border-color:var(--accent);background:#fff;outline:4px solid rgba(71,118,184,.14);outline-offset:0}
+#student-dialog .input-wrap:focus-within>.icon{color:var(--accent)}
+#student-dialog .input-wrap input:user-invalid{border-color:var(--danger);background:#fffafa}
+
+/* Footer */
+#student-dialog .form-actions{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;justify-content:flex-end;margin:20px -28px 0;padding:16px 28px;border-top:1px solid var(--line);background:#f8fafd}
+#student-dialog .form-note{flex:1;margin:0;color:#8a98a9;font-size:10px;line-height:1.5}
+dialog.modal button{min-height:42px;border-radius:10px;font-size:12px}
+#student-dialog #save-button{min-width:150px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 16px rgba(71,118,184,.3)}
+#student-dialog[data-mode="edit"] #save-button{background:#3f8f7a;box-shadow:0 6px 16px rgba(63,143,122,.3)}
+#student-dialog[data-mode="edit"] #save-button:hover{background:#2c6e5c}
+#student-dialog #cancel-edit{min-width:92px}
+
+/* Delete confirmation */
+#delete-dialog.modal{width:min(420px,calc(100% - 32px));padding:0;text-align:center}
+#delete-dialog .modal-body{padding:34px 30px 26px}
+.danger-icon{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:#fdecee;box-shadow:0 0 0 8px #fff6f7}
+.danger-icon .icon{width:28px;height:28px;color:var(--danger)}
+#delete-dialog h2{font-size:20px;letter-spacing:-.5px}
+#delete-dialog .delete-card{display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft);text-align:left}
+#delete-dialog .delete-card .student-avatar{flex:none}
+#delete-dialog .delete-card strong{display:block;color:var(--ink);font-size:13px}
+#delete-dialog .delete-card small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+#delete-dialog .delete-warning{margin:14px 0 0;font-size:12px;color:#9a3d4b}
+#delete-dialog .dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 0}
+#delete-dialog .danger{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--danger);box-shadow:0 6px 16px rgba(196,91,104,.3)}
+#delete-dialog .danger:hover{background:#a84654}
+
+@media (max-width:540px){
+  .modal-header{padding:22px 58px 20px 20px}
+  #student-dialog #student-form{padding:4px 20px 0}
+  .modal-section{grid-template-columns:1fr}
+  #student-dialog .form-actions{flex-wrap:wrap;margin:18px -20px 0;padding:14px 20px}
+  #student-dialog .form-note{flex-basis:100%}
+  #student-dialog #save-button,#student-dialog #cancel-edit{flex:1}
+  #delete-dialog .dialog-actions{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){dialog.modal[open],dialog.modal[open]::backdrop{animation:none}}

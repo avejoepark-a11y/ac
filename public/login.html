@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Admin sign in · AC School Records</title>
+  <link rel="stylesheet" href="/login.css">
+  <script src="/login.js" defer></script>
+</head>
+<body>
+  <main class="login-card">
+    <a class="brand" href="/login" aria-label="AC School Records"><span class="brand-mark">AC</span><span>School Records<small>ADMINISTRATOR ACCESS</small></span></a>
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1>Sign in to your workspace</h1>
+    <p class="intro">Use your administrator account to manage student and teacher records.</p>
+    <p id="login-message" class="message" role="alert" hidden></p>
+    <form id="login-form">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required autofocus>
+      <label for="password">Password</label>
+      <div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" required><button id="show-password" type="button" aria-pressed="false">Show</button></div>
+      <button class="submit" type="submit">Sign in</button>
+    </form>
+    <p class="footnote">Authorized administrators only.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+#teacher-view .directory-actions button { white-space: nowrap; }
+#teacher-list td:first-child strong,
+#teacher-list td:first-child small { display: block; }
+#teacher-list td:first-child small { margin-top: .3rem; }
+#teacher-list .row-actions { display: flex; gap: .5rem; }
+#teacher-list .row-actions button { padding: .5rem .75rem; }
+#teacher-form .form-field input { width: 100%; }
+#teacher-view[hidden] { display: none; }
